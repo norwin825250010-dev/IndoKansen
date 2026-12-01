@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Gerbang awal: pilih masuk sebagai Admin atau Pembeli.
+  Controller : main.java.controller.GerbangController
+-->
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="main.java.controller.GerbangController"
+           stylesheets="@dashboard.css"
+           styleClass="root-dashboard">
+
+    <VBox alignment="CENTER" spacing="24" maxWidth="-Infinity" maxHeight="-Infinity" styleClass="kartu">
+        <padding>
+            <Insets top="38" right="44" bottom="40" left="44"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="4">
+            <Label text="INDOKANSEN" styleClass="judul-gerbang"/>
+            <Label text="Sistem pemesanan tiket kereta cepat" styleClass="teks-redup"/>
+        </VBox>
+
+        <Label text="Masuk sebagai siapa?" styleClass="judul-pilihan"/>
+
+        <HBox alignment="CENTER" spacing="24">
+            <VBox alignment="CENTER" spacing="10">
+                <Button fx:id="btnAdmin" text="Admin" prefWidth="220" prefHeight="64"
+                        styleClass="tombol-pesan, tombol-besar" onAction="#masukAdmin"/>
+                <Label text="Kelola jadwal keberangkatan" styleClass="teks-redup"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="10">
+                <Button fx:id="btnPembeli" text="Pembeli" prefWidth="220" prefHeight="64"
+                        styleClass="tombol-sekunder, tombol-besar" onAction="#masukPembeli"/>
+                <Label text="Pesan tiket &amp; cetak e-boarding pass" styleClass="teks-redup"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</StackPane>

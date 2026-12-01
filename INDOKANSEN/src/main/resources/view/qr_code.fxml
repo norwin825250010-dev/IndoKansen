@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Bagian dashboard untuk class QRCode: kartu e-ticket (gambar tiket + QR + data QR).
+  Controller : main.java.controller.QRCodeController
+  Dipakai    : dashboard.fxml lewat fx:include
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.QRCodeController"
+      stylesheets="@dashboard.css"
+      spacing="8" styleClass="kartu">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="E-ticket" styleClass="judul-bagian"/>
+    <Label fx:id="lblKosong" text="E-ticket akan tampil di sini setelah pemesanan berhasil, atau klik satu baris di Riwayat pemesanan."
+           styleClass="teks-kosong"/>
+    <ImageView fx:id="ivTiket" preserveRatio="true"/>
+    <Label fx:id="lblQr" wrapText="true" styleClass="qr-data"/>
+</VBox>

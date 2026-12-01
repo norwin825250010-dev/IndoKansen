@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Bagian dashboard untuk class InformasiKeberangkatan: pilih jadwal, kelas, dan kursi.
+  Controller : main.java.controller.InformasiKeberangkatanController
+  Berisi     : harga.fxml (class Harga) lewat fx:include
+  Peta kursi (GridPane fx:id="petaKursi") hanya wadah kosong: tombol kursinya dibuat oleh controller
+  karena kursi yang terpakai bergantung pada jadwal + kelas di database.
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.InformasiKeberangkatanController"
+      stylesheets="@dashboard.css"
+      spacing="6">
+
+    <Label text="Perjalanan" styleClass="judul-bagian"/>
+    <Label text="Jadwal"/>
+    <ComboBox fx:id="cbJadwal" promptText="Pilih jadwal" maxWidth="Infinity"/>
+    <Label text="Kelas"/>
+    <ComboBox fx:id="cbKelas" promptText="Pilih kelas" maxWidth="Infinity"/>
+
+    <fx:include fx:id="harga" source="harga.fxml"/>
+
+    <Label text="Pilih kursi" styleClass="judul-bagian"/>
+    <GridPane fx:id="petaKursi" hgap="6" vgap="4" alignment="CENTER"/>
+</VBox>

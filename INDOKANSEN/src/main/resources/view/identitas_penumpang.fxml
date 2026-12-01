@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Bagian dashboard untuk class IdentitasPenumpang (nama & NIK).
+  Controller : main.java.controller.IdentitasPenumpangController
+  Dipakai    : dashboard.fxml lewat fx:include
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.IdentitasPenumpangController"
+      stylesheets="@dashboard.css"
+      spacing="6">
+
+    <Label text="Data penumpang" styleClass="judul-bagian"/>
+    <Label text="Nama"/>
+    <TextField fx:id="tfNama" promptText="Nama sesuai identitas"/>
+    <Label text="NIK"/>
+    <TextField fx:id="tfNik" promptText="NIK (16 digit)"/>
+</VBox>

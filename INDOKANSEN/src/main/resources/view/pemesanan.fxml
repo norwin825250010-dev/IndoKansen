@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Bagian dashboard untuk class Pemesanan: tabel Riwayat pemesanan.
+  Klik satu baris -> e-ticket pemesanan itu ditampilkan lagi di kartu E-ticket.
+  Controller : main.java.controller.PemesananController
+  Dipakai    : dashboard.fxml lewat fx:include
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.PemesananController"
+      stylesheets="@dashboard.css"
+      spacing="8" styleClass="kartu">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Riwayat pemesanan" styleClass="judul-bagian"/>
+    <TableView fx:id="tabel" VBox.vgrow="ALWAYS">
+        <placeholder>
+            <Label text="Belum ada pemesanan"/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="kolKodeBooking" text="Kode booking" prefWidth="130"/>
+            <TableColumn fx:id="kolWaktu" text="Waktu" prefWidth="110"/>
+            <TableColumn fx:id="kolPenumpang" text="Penumpang" prefWidth="110"/>
+            <TableColumn fx:id="kolRute" text="Rute" prefWidth="140"/>
+            <TableColumn fx:id="kolKursi" text="Kursi" prefWidth="50"/>
+            <TableColumn fx:id="kolKelas" text="Kelas" prefWidth="70"/>
+            <TableColumn fx:id="kolHarga" text="Harga" prefWidth="90"/>
+        </columns>
+    </TableView>
+    <Label text="Klik satu baris untuk menampilkan e-ticket-nya." styleClass="teks-redup-kecil"/>
+</VBox>

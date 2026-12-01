@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Tampilan Dashboard pemesanan tiket INDOKANSEN (pembeli).
+  Controller : main.java.controller.DashboardController (koordinator)
+  Style      : dashboard.css (satu folder dengan file ini; dimuat lewat "@dashboard.css")
+  Disusun dari bagian-bagian per class (fx:include), masing-masing punya FXML + controller sendiri:
+    identitas_penumpang.fxml     class IdentitasPenumpang
+    informasi_keberangkatan.fxml class InformasiKeberangkatan (berisi harga.fxml = class Harga)
+    qr_code.fxml                 class QRCode (kartu e-ticket)
+    pemesanan.fxml               class Pemesanan (riwayat)
+-->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="main.java.controller.DashboardController"
+            stylesheets="@dashboard.css"
+            styleClass="root-dashboard">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <!-- ================= HEADER ================= -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <BorderPane.margin>
+                <Insets bottom="14"/>
+            </BorderPane.margin>
+
+            <VBox spacing="2">
+                <Label text="INDOKANSEN" styleClass="judul-app"/>
+                <Label text="Dashboard pemesanan tiket kereta cepat" styleClass="teks-redup"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- total pemesanan & total pendapatan sengaja tidak ditampilkan ke pembeli (hanya ada di panel Admin) -->
+            <Button text="&#8592; Menu Utama" styleClass="tombol-sekunder" onAction="#kembali"/>
+        </HBox>
+    </top>
+
+    <!-- ================= ISI ================= -->
+    <center>
+        <HBox spacing="14">
+
+            <!-- ========== KIRI: form pemesanan ========== -->
+            <VBox spacing="10" prefWidth="400" minWidth="400" styleClass="kartu">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-transparan"
+                            VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox spacing="6">
+                            <padding>
+                                <Insets top="4" right="6" bottom="4" left="2"/>
+                            </padding>
+
+                            <fx:include fx:id="identitas" source="identitas_penumpang.fxml"/>
+                            <fx:include fx:id="informasi" source="informasi_keberangkatan.fxml"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <Button fx:id="btnPesan" text="Pesan Tiket" maxWidth="Infinity"
+                        styleClass="tombol-pesan" onAction="#pesan"/>
+                <Label fx:id="lblStatus" wrapText="true" minHeight="-Infinity"/>
+            </VBox>
+
+            <!-- ========== KANAN: e-ticket + riwayat ========== -->
+            <VBox spacing="14" HBox.hgrow="ALWAYS">
+
+                <fx:include fx:id="qr" source="qr_code.fxml"/>
+                <fx:include fx:id="pemesanan" source="pemesanan.fxml" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

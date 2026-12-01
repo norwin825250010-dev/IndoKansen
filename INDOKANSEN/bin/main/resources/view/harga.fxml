@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+
+<!--
+  Bagian dashboard untuk class Harga (harga tiket kelas terpilih).
+  Controller : main.java.controller.HargaController
+  Dipakai    : informasi_keberangkatan.fxml lewat fx:include
+-->
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.HargaController"
+      stylesheets="@dashboard.css"
+      spacing="8">
+
+    <Label text="Harga:"/>
+    <Label fx:id="lblHarga" text="-" styleClass="harga"/>
+</HBox>

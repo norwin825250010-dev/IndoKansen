@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Panel Admin: input & manajemen jadwal keberangkatan (InformasiKeberangkatan).
+  Controller : main.java.controller.AdminController
+  Total pemesanan & total pendapatan hanya ditampilkan di panel ini.
+-->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="main.java.controller.AdminController"
+            stylesheets="@dashboard.css"
+            styleClass="root-dashboard">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <!-- ================= HEADER ================= -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <BorderPane.margin>
+                <Insets bottom="14"/>
+            </BorderPane.margin>
+
+            <VBox spacing="2">
+                <Label text="INDOKANSEN  -  Panel Admin" styleClass="judul-app"/>
+                <Label text="Kelola jadwal keberangkatan kereta cepat" styleClass="teks-redup"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox spacing="2" minWidth="170" styleClass="kartu, kartu-statistik">
+                <Label text="Total pemesanan" styleClass="teks-redup-kecil"/>
+                <Label fx:id="lblTotalPemesanan" text="-" styleClass="nilai-statistik"/>
+            </VBox>
+            <VBox spacing="2" minWidth="170" styleClass="kartu, kartu-statistik">
+                <Label text="Total pendapatan" styleClass="teks-redup-kecil"/>
+                <Label fx:id="lblTotalPendapatan" text="-" styleClass="nilai-statistik"/>
+            </VBox>
+            <Button text="&#8592; Menu Utama" styleClass="tombol-sekunder" onAction="#kembali"/>
+        </HBox>
+    </top>
+
+    <!-- ================= ISI ================= -->
+    <center>
+        <HBox spacing="14">
+
+            <!-- ========== KIRI: form jadwal ========== -->
+            <VBox spacing="10" prefWidth="400" minWidth="400" styleClass="kartu">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-transparan"
+                            VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox spacing="6">
+                            <padding>
+                                <Insets top="4" right="6" bottom="4" left="2"/>
+                            </padding>
+
+                            <Label text="Data jadwal" styleClass="judul-bagian"/>
+                            <Label text="Nomor / kode kereta"/>
+                            <TextField fx:id="tfNomorKereta" promptText="mis. IK-101"/>
+                            <Label text="Lokasi asal"/>
+                            <TextField fx:id="tfAsal" promptText="mis. Jakarta"/>
+                            <Label text="Lokasi tujuan"/>
+                            <TextField fx:id="tfTujuan" promptText="mis. Bandung"/>
+                            <Label text="Tanggal"/>
+                            <DatePicker fx:id="dpTanggal" editable="false" maxWidth="Infinity"/>
+
+                            <HBox spacing="12">
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Jam berangkat (HH:mm)"/>
+                                    <TextField fx:id="tfJamBerangkat" promptText="08:00"/>
+                                </VBox>
+                                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                    <Label text="Jam sampai (HH:mm)"/>
+                                    <TextField fx:id="tfJamSampai" promptText="08:45"/>
+                                </VBox>
+                            </HBox>
+
+                            <Label text="Harga tiket per kelas (Rp)" styleClass="judul-bagian"/>
+                            <Label text="Ekonomi"/>
+                            <TextField fx:id="tfHargaEkonomi"/>
+                            <Label text="Bisnis"/>
+                            <TextField fx:id="tfHargaBisnis"/>
+                            <Label text="Eksekutif"/>
+                            <TextField fx:id="tfHargaEksekutif"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <HBox spacing="8">
+                    <Button fx:id="btnInsert" text="Insert Data" minWidth="-Infinity" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                            style="-fx-padding: 9 6 9 6;"
+                            styleClass="tombol-pesan" onAction="#insert"/>
+                    <Button fx:id="btnUpdate" text="Update Data" minWidth="-Infinity" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                            style="-fx-padding: 9 6 9 6;"
+                            styleClass="tombol-sekunder" onAction="#update"/>
+                    <Button fx:id="btnHapus" text="Hapus Data" minWidth="-Infinity" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                            style="-fx-padding: 9 6 9 6;"
+                            styleClass="tombol-sekunder" onAction="#hapus"/>
+                </HBox>
+                <Button fx:id="btnBersih" text="Bersihkan Form" maxWidth="Infinity"
+                        styleClass="tombol-sekunder" onAction="#bersihkan"/>
+                <Label fx:id="lblMode" text="Mode: jadwal baru" styleClass="teks-redup-kecil"/>
+                <Label fx:id="lblStatus" wrapText="true" minHeight="-Infinity"/>
+            </VBox>
+
+            <!-- ========== KANAN: tab Jadwal & Pemesanan ========== -->
+            <VBox spacing="8" styleClass="kartu" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+
+                <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                    <tabs>
+
+                        <!-- ===== Tab 1: Jadwal ===== -->
+                        <Tab text="Jadwal">
+                            <content>
+                                <VBox spacing="8">
+                                    <padding>
+                                        <Insets top="10" right="0" bottom="0" left="0"/>
+                                    </padding>
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label text="Daftar jadwal keberangkatan" styleClass="judul-bagian"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button text="Muat Ulang" styleClass="tombol-sekunder" onAction="#muatUlang"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tabel" VBox.vgrow="ALWAYS">
+                                        <placeholder>
+                                            <Label text="Belum ada jadwal"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn fx:id="kolId" text="ID" prefWidth="40"/>
+                                            <TableColumn fx:id="kolKereta" text="No. Kereta" prefWidth="85"/>
+                                            <TableColumn fx:id="kolAsal" text="Asal" prefWidth="90"/>
+                                            <TableColumn fx:id="kolTujuan" text="Tujuan" prefWidth="90"/>
+                                            <TableColumn fx:id="kolTanggal" text="Tanggal" prefWidth="90"/>
+                                            <TableColumn fx:id="kolBerangkat" text="Berangkat" prefWidth="80"/>
+                                            <TableColumn fx:id="kolSampai" text="Sampai" prefWidth="70"/>
+                                            <TableColumn fx:id="kolEkonomi" text="Ekonomi" prefWidth="85"/>
+                                            <TableColumn fx:id="kolBisnis" text="Bisnis" prefWidth="85"/>
+                                            <TableColumn fx:id="kolEksekutif" text="Eksekutif" prefWidth="90"/>
+                                        </columns>
+                                    </TableView>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label fx:id="lblJumlahJadwal" styleClass="teks-redup-kecil"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="Klik baris untuk mengedit / menghapus. Tabel diperbarui otomatis tiap 10 detik."
+                                               styleClass="teks-redup-kecil"/>
+                                    </HBox>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                        <!-- ===== Tab 2: Pemesanan (hapus pesanan) ===== -->
+                        <Tab text="Pemesanan">
+                            <content>
+                                <VBox spacing="8">
+                                    <padding>
+                                        <Insets top="10" right="0" bottom="0" left="0"/>
+                                    </padding>
+                                    <HBox alignment="CENTER_LEFT" spacing="8">
+                                        <Label text="Daftar pemesanan" styleClass="judul-bagian"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnHapusPesanan" text="Hapus Pesanan" disable="true"
+                                                styleClass="tombol-pesan" onAction="#hapusPesanan"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tabelPesanan" VBox.vgrow="ALWAYS">
+                                        <placeholder>
+                                            <Label text="Belum ada pemesanan"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn fx:id="kolPsKode" text="Kode booking" prefWidth="170"/>
+                                            <TableColumn fx:id="kolPsWaktu" text="Waktu" prefWidth="120"/>
+                                            <TableColumn fx:id="kolPsNama" text="Penumpang" prefWidth="120"/>
+                                            <TableColumn fx:id="kolPsRute" text="Rute" prefWidth="150"/>
+                                            <TableColumn fx:id="kolPsKursi" text="Kursi" prefWidth="55"/>
+                                            <TableColumn fx:id="kolPsKelas" text="Kelas" prefWidth="80"/>
+                                            <TableColumn fx:id="kolPsHarga" text="Harga" prefWidth="90"/>
+                                        </columns>
+                                    </TableView>
+
+                                    <Label text="Pilih satu baris, lalu klik Hapus Pesanan. Kursinya akan kosong lagi dan pendapatan ikut berkurang."
+                                           styleClass="teks-redup-kecil"/>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                        <!-- ===== Tab 3: Penumpang (hapus penumpang) ===== -->
+                        <Tab text="Penumpang">
+                            <content>
+                                <VBox spacing="8">
+                                    <padding>
+                                        <Insets top="10" right="0" bottom="0" left="0"/>
+                                    </padding>
+                                    <HBox alignment="CENTER_LEFT" spacing="8">
+                                        <Label text="Daftar penumpang" styleClass="judul-bagian"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnHapusPenumpang" text="Hapus Penumpang" disable="true"
+                                                styleClass="tombol-pesan" onAction="#hapusPenumpang"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tabelPenumpang" VBox.vgrow="ALWAYS">
+                                        <placeholder>
+                                            <Label text="Belum ada penumpang"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn fx:id="kolPnId" text="No." prefWidth="50"/>
+                                            <TableColumn fx:id="kolPnNama" text="Nama" prefWidth="220"/>
+                                            <TableColumn fx:id="kolPnNik" text="NIK" prefWidth="170"/>
+                                            <TableColumn fx:id="kolPnJumlah" text="Jumlah pemesanan" prefWidth="140"/>
+                                        </columns>
+                                    </TableView>
+
+                                    <Label text="Pilih satu baris, lalu klik Hapus Penumpang. Jika masih punya pemesanan, akan ada konfirmasi khusus."
+                                           styleClass="teks-redup-kecil"/>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                    </tabs>
+                </TabPane>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,140 @@
+/* Style Dashboard INDOKANSEN - dimuat dari dashboard.fxml lewat stylesheets="@dashboard.css" */
+
+.root-dashboard {
+    -fx-background-color: #f2f4f7;
+}
+
+/* ---- kartu ---- */
+.kartu {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(16, 24, 40, 0.08), 8, 0, 0, 2);
+}
+
+.kartu-statistik {
+    -fx-padding: 10 18 10 18;
+}
+
+/* ---- teks ---- */
+.judul-app {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b3202a;
+}
+
+.teks-redup {
+    -fx-text-fill: #667085;
+}
+
+.teks-redup-kecil {
+    -fx-text-fill: #667085;
+    -fx-font-size: 12px;
+}
+
+.nilai-statistik {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #101828;
+}
+
+.judul-bagian {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #101828;
+    -fx-padding: 6 0 0 0;
+}
+
+.harga {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b3202a;
+}
+
+.teks-kosong {
+    -fx-text-fill: #98a2b3;
+}
+
+.qr-data {
+    -fx-text-fill: #667085;
+    -fx-font-size: 11px;
+    -fx-font-family: monospace;
+}
+
+.status-berhasil {
+    -fx-text-fill: #067647;
+}
+
+.status-galat {
+    -fx-text-fill: #b42318;
+}
+
+/* ---- tombol & scroll ---- */
+.tombol-pesan {
+    -fx-background-color: #b3202a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 16 10 16;
+    -fx-background-radius: 8;
+}
+
+.scroll-transparan {
+    -fx-background-color: transparent;
+    -fx-background: white;
+}
+
+/* ---- peta kursi (tombol dibuat oleh DashboardController) ---- */
+.nomor-baris {
+    -fx-text-fill: #98a2b3;
+}
+
+.kursi {
+    -fx-background-color: #eaecf0;
+    -fx-background-radius: 6;
+    -fx-padding: 0;
+}
+
+.kursi:selected {
+    -fx-background-color: #b3202a;
+    -fx-text-fill: white;
+}
+
+.kursi-terpakai,
+.kursi-terpakai:disabled {
+    -fx-background-color: #fecdca;
+    -fx-text-fill: #912018;
+}
+
+/* ---- gerbang awal & tombol sekunder ---- */
+.judul-gerbang {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b3202a;
+}
+
+.judul-pilihan {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #101828;
+}
+
+.tombol-besar {
+    -fx-font-size: 18px;
+}
+
+.tombol-pesan:hover {
+    -fx-background-color: #c82a35;
+}
+
+.tombol-sekunder {
+    -fx-background-color: white;
+    -fx-border-color: #d0d5dd;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #101828;
+    -fx-font-weight: bold;
+    -fx-padding: 9 14 9 14;
+}
+
+.tombol-sekunder:hover {
+    -fx-background-color: #f2f4f7;
+}
